@@ -1,0 +1,149 @@
+.scatter-stack {
+  position: relative;
+  height: 100vh;
+  background: #0e0c0a;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.scatter-stack__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Heading — centred above the stack, fades in late */
+.scatter-stack__heading {
+  position: absolute;
+  top: 18vh;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #f5f0e8;
+  line-height: 1.1;
+  white-space: nowrap;
+  will-change: opacity, transform;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Label below stack */
+.scatter-stack__label {
+  position: absolute;
+  bottom: 18vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f4b942;
+  letter-spacing: 0.04em;
+  will-change: opacity, transform;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+/* Card base */
+.scatter-card {
+  position: absolute;
+  width: 320px;
+  height: 220px;
+  border-radius: 18px;
+  overflow: hidden;
+  will-change: transform;
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.4),
+    0 20px 60px rgba(0,0,0,0.5);
+  cursor: none;
+}
+
+.scatter-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.scatter-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0,0,0,0.15) 0%,
+    rgba(0,0,0,0.65) 100%
+  );
+  z-index: 1;
+}
+
+/* Noise texture overlay */
+.scatter-card__noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Card content */
+.scatter-card__content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 3;
+}
+
+.scatter-card__label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f5f0e8;
+  letter-spacing: -0.01em;
+}
+
+.scatter-card__sub {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent, #8a7f6e);
+  letter-spacing: 0.04em;
+}
+
+/* Accent corner dot */
+.scatter-card__corner {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  opacity: 0.8;
+  z-index: 3;
+}
+
+@media (max-width: 768px) {
+  .scatter-card {
+    width: 260px;
+    height: 180px;
+  }
+  .scatter-stack__heading {
+    font-size: 28px;
+    white-space: normal;
+    width: 80%;
+    text-align: center;
+  }
+}

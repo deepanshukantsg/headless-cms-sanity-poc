@@ -1,0 +1,220 @@
+.stacking {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: #161410;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.stacking__bg {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+
+.stacking__layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: 100%;
+  padding: 0 8vw;
+  padding-top: 68px;
+  gap: 64px;
+}
+
+/* LEFT — content */
+.stacking__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2;
+}
+
+.stacking__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Heading with line-by-line clip reveal */
+.stacking__heading {
+  font-size: clamp(42px, 5.5vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #f5f0e8;
+  line-height: 1.0;
+  margin: 0;
+}
+
+.heading-line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.08;
+}
+
+.heading-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.stacking__body {
+  font-size: clamp(14px, 1.1vw, 16px);
+  color: #8a7f6e;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0;
+}
+
+.stacking__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.stacking__stat-num {
+  font-size: clamp(28px, 2.5vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.stacking__stat-label {
+  font-size: 13px;
+  color: #4a4540;
+}
+
+/* RIGHT — stacking image cards */
+.stacking__images {
+  position: relative;
+  height: 70vh;
+  max-height: 560px;
+}
+
+.stacking__image-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  will-change: clip-path;
+  display: flex;
+  align-items: center;
+  background: #1e1c18;
+}
+
+.stacking__image-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.stacking__image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.stacking__image-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slide-scene {
+  width: 85%;
+  height: 85%;
+  opacity: 0.25;
+  z-index: 3;
+  position: relative;
+}
+
+.stacking__image-badge {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 40px;
+  border: 1px solid;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+
+/* Bottom nav */
+.stacking__nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  z-index: 10;
+}
+
+.stacking__nav-item {
+  flex: 1;
+  padding: 18px 8vw;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  cursor: none;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.stacking__nav-item:last-child { border-right: none; }
+
+.stacking__nav-item span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a4540;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.stacking__nav-item.active span {
+  color: var(--accent, #f4b942);
+}
+
+.stacking__nav-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left;
+  will-change: transform;
+}
+
+@media (max-width: 900px) {
+  .stacking__layout {
+    grid-template-columns: 1fr;
+    padding-top: 100px;
+  }
+  .stacking__images { display: none; }
+  .stacking__nav-item span { font-size: 9px; }
+}

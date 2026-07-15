@@ -1,0 +1,43 @@
+:root {
+  --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Onyx design tokens */
+  --c-bg:        #0e0c0a;
+  --c-surface:   #161410;
+  --c-elevated:  #1e1c18;
+  --c-amber:     #f4b942;
+  --c-orange:    #e05a3b;
+  --c-text:      #f5f0e8;
+  --c-muted:     #8a7f6e;
+  --c-faint:     #4a4540;
+  --c-border:    rgba(255,255,255,0.06);
+  --c-border-a:  rgba(244,185,66,0.12);
+
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

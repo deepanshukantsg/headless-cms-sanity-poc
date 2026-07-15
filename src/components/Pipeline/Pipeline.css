@@ -1,0 +1,148 @@
+.pipeline {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  background: #0e0c0a;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+
+.pipeline__inner {
+  width: 100%;
+  padding: 0 8vw;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: auto auto;
+  gap: 64px 80px;
+  align-items: start;
+}
+
+.pipeline__header {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.pipeline__eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4b942;
+  margin-bottom: 16px;
+}
+
+.pipeline__heading {
+  font-size: clamp(36px, 3.5vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f5f0e8;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.pipeline__detail {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  min-height: 120px;
+}
+
+.detail__num {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.detail__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f5f0e8;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+}
+
+.detail__body {
+  font-size: 15px;
+  color: #8a7f6e;
+  line-height: 1.7;
+  max-width: 400px;
+  margin: 0;
+}
+
+/* Track */
+.pipeline__track {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 8px;
+}
+
+.pipeline__line {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: rgba(255,255,255,0.06);
+}
+
+.pipeline__line-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  transform-origin: top;
+  will-change: transform;
+}
+
+.pipeline__step {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  will-change: opacity;
+}
+
+.step__icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  will-change: transform, border-color;
+}
+
+.step__label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #4a4540;
+  transition: color 0.3s;
+}
+
+.pipeline__step.active .step__label {
+  color: #f5f0e8;
+}
+
+@media (max-width: 900px) {
+  .pipeline__inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .pipeline__track {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .pipeline__detail {
+    grid-row: 2;
+  }
+}

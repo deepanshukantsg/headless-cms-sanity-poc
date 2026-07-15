@@ -1,0 +1,240 @@
+.hcarousel {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+  background: #0e0c0a;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Left fixed header */
+.hcarousel__header {
+  flex-shrink: 0;
+  width: clamp(220px, 22vw, 300px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0 0 8vw;
+  gap: 20px;
+  z-index: 2;
+  position: relative;
+}
+
+.hcarousel__header::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hcarousel__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4b942;
+}
+
+.hcarousel__heading {
+  font-size: clamp(22px, 2.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #f5f0e8;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.hcarousel__sub {
+  font-size: 12px;
+  color: #4a4540;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hcarousel__arrow {
+  color: #4a4540;
+  width: 20px;
+  height: 20px;
+  animation: arrow-nudge 2s ease-in-out infinite;
+}
+
+@keyframes arrow-nudge {
+  0%, 100% { transform: translateX(0); }
+  50%       { transform: translateX(6px); }
+}
+
+/* Track — clips the strip */
+.hcarousel__track {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 6vw;
+}
+
+/* Strip — GSAP translates this horizontally */
+.hcarousel__strip {
+  display: flex;
+  gap: 24px;
+  will-change: transform;
+  align-items: center;
+  /* prevent shrink */
+  flex-shrink: 0;
+}
+
+/* Individual card */
+.hcard {
+  position: relative;
+  width: clamp(280px, 32vw, 440px);
+  height: clamp(380px, 70vh, 600px);
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: none;
+}
+
+.hcard__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hcard__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.hcard__noise {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.hcard__body {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  gap: 0;
+}
+
+.hcard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: auto;
+}
+
+.hcard__num {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(245, 240, 232, 0.3);
+}
+
+.hcard__category {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.hcard__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.hcard__metric-val {
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.hcard__metric-label {
+  font-size: 11px;
+  color: rgba(245, 240, 232, 0.5);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  max-width: 180px;
+  line-height: 1.4;
+}
+
+.hcard__headline {
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 600;
+  color: #f5f0e8;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+
+.hcard__copy {
+  font-size: 13px;
+  color: rgba(245, 240, 232, 0.55);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.hcard__link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Accent line at bottom, animated via Framer */
+.hcard__line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform-origin: left;
+  z-index: 4;
+}
+
+@media (max-width: 900px) {
+  .hcarousel {
+    flex-direction: column;
+    height: auto;
+    overflow: hidden;
+  }
+  .hcarousel__header {
+    width: 100%;
+    padding: 60px 6vw 32px;
+  }
+  .hcarousel__header::after { display: none; }
+  .hcarousel__track {
+    padding: 0 6vw 48px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hcard {
+    width: 80vw;
+    height: 420px;
+  }
+}

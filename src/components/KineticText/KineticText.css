@@ -1,0 +1,99 @@
+.kinetic {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #07060a; /* slightly different from base bg — makes this section pop */
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Subtle textured bg image */
+.kinetic__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1600&h=900&q=60&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.04;
+  filter: grayscale(1) contrast(1.4);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Left + right soft fade — strips appear out of nothing */
+.kinetic__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(to right,
+      #07060a 0%,
+      transparent 18%,
+      transparent 82%,
+      #07060a 100%
+    );
+}
+
+/* Stage — where all strips live */
+.kinetic__stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vh, 20px);
+  padding: 0; /* strips overflow intentionally */
+  overflow: visible;
+}
+
+/* Strip base */
+.kinetic-strip {
+  white-space: nowrap;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  will-change: transform;
+  padding: 0 2vw;
+  width: fit-content;
+}
+
+/* Size variants */
+.kinetic-strip--md  { font-size: clamp(28px, 4.5vw,  60px); }
+.kinetic-strip--lg  { font-size: clamp(40px, 6.5vw,  90px); }
+.kinetic-strip--xl  { font-size: clamp(52px, 9vw,   130px); }
+
+/* Scroll indicator bottom-left */
+.kinetic__label {
+  position: absolute;
+  bottom: 40px;
+  left: 8vw;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4a4540;
+}
+
+.kinetic__label-line {
+  width: 40px;
+  height: 1px;
+  background: #4a4540;
+}
+
+@media (max-width: 768px) {
+  .kinetic__vignette {
+    background:
+      linear-gradient(to right,
+        #07060a 0%,
+        transparent 10%,
+        transparent 90%,
+        #07060a 100%
+      );
+  }
+}

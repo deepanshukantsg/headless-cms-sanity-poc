@@ -1,0 +1,66 @@
+/* Ring — springs behind, changes size per state */
+.cur-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 240, 232, 0.35);
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform, width, height;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* offset so ring centers on cursor */
+  translate: -50% -50%;
+}
+
+/* Dot — snaps instantly */
+.cur-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5f0e8;
+  pointer-events: none;
+  z-index: 10000;
+  will-change: transform;
+  translate: -50% -50%;
+}
+
+/* Label inside ring when heading is hovered */
+.cur-ring__label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4b942;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Thin underline bar on text hover */
+.cur-underline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 1.5px;
+  background: rgba(244, 185, 66, 0.5);
+  border-radius: 1px;
+  pointer-events: none;
+  z-index: 9998;
+  transform-origin: left center;
+  translate: -14px 14px; /* offset below dot */
+}
+
+/* Hide entirely on touch devices */
+@media (hover: none) {
+  .cur-ring,
+  .cur-dot,
+  .cur-underline {
+    display: none;
+  }
+}
