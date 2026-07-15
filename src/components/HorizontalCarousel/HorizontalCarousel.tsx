@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { fetchCaseStudies, urlFor, type SanityCaseStudy } from "../../lib/sanityClient";
 import "./HorizontalCarousel.css";
 
@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 export function HorizontalCarousel() {
   const containerRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ container: undefined });
 
   const [sanityCases, setSanityCases] = useState<SanityCaseStudy[]>([]);
 
@@ -104,7 +103,9 @@ export function HorizontalCarousel() {
   );
 
   const CARDS = useMemo(() => {
-    if (!sanityCases.length) return DEFAULT_CARDS;
+    if (!sanityCases.length) {
+      return DEFAULT_CARDS.map((card) => ({ ...card, link: undefined as string | undefined }));
+    }
     return DEFAULT_CARDS.map((card, i) => {
       const match = sanityCases.find((c) => c.order === i);
       if (!match) return { ...card, link: undefined as string | undefined };

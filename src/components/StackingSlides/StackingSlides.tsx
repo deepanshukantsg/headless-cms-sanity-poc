@@ -126,7 +126,7 @@ function SlideScene({ shape, accent }: { shape: string; accent: string }) {
   )
 }
 
-function AnimatedHeading({ text, accent }: { text: string; accent: string }) {
+function AnimatedHeading({ text }: { text: string; accent: string }) {
   const lines = text.split('\n')
   return (
     <h2 className="stacking__heading">

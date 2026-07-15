@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import './Template.css'
 
-const stagger = {
+const stagger: { container: Variants; item: Variants } = {
   container: { animate: { transition: { staggerChildren: 0.1 } } },
   item: {
     initial: { opacity: 0, y: 24 },

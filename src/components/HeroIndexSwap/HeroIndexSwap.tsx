@@ -57,58 +57,6 @@ const CATEGORIES = [
   },
 ]
 
-function HeroOrb({ accent }: { accent: string }) {
-  return (
-    <div className="hero-orb" aria-hidden>
-      <svg viewBox="0 0 500 500" fill="none" className="hero-orb__svg">
-        {/* Outer glow */}
-        <circle cx="250" cy="250" r="210" stroke={accent} strokeOpacity="0.06" strokeWidth="1" />
-        <circle cx="250" cy="250" r="170" stroke={accent} strokeOpacity="0.09" strokeWidth="1" />
-
-        {/* Orbit 1 — tilted ellipse, slow */}
-        <ellipse cx="250" cy="250" rx="190" ry="70"
-          stroke={accent} strokeOpacity="0.25" strokeWidth="1"
-          className="hero-orb__ring hero-orb__ring--1" />
-
-        {/* Orbit 2 — different tilt */}
-        <ellipse cx="250" cy="250" rx="150" ry="58"
-          stroke={accent} strokeOpacity="0.18" strokeWidth="1"
-          className="hero-orb__ring hero-orb__ring--2" />
-
-        {/* Orbit 3 — fast, thin */}
-        <ellipse cx="250" cy="250" rx="110" ry="42"
-          stroke={accent} strokeOpacity="0.12" strokeWidth="1"
-          className="hero-orb__ring hero-orb__ring--3" />
-
-        {/* Core sphere gradient sim */}
-        <circle cx="250" cy="250" r="72"
-          fill="none" stroke={accent} strokeOpacity="0.35" strokeWidth="1.5" />
-        <circle cx="250" cy="250" r="48"
-          fill={accent} fillOpacity="0.08" />
-
-        {/* Orbital dots */}
-        <circle cx="440" cy="250" r="5" fill={accent} fillOpacity="0.7" className="hero-orb__dot hero-orb__dot--1" />
-        <circle cx="250" cy="60"  r="4" fill={accent} fillOpacity="0.5" className="hero-orb__dot hero-orb__dot--2" />
-        <circle cx="100" cy="310" r="3.5" fill={accent} fillOpacity="0.4" className="hero-orb__dot hero-orb__dot--3" />
-
-        {/* Data lines from core */}
-        {[0, 60, 120, 180, 240, 300].map(deg => {
-          const rad = (deg * Math.PI) / 180
-          const x1 = 250 + Math.cos(rad) * 72
-          const y1 = 250 + Math.sin(rad) * 72
-          const x2 = 250 + Math.cos(rad) * 160
-          const y2 = 250 + Math.sin(rad) * 160
-          return <line key={deg} x1={x1} y1={y1} x2={x2} y2={y2}
-            stroke={accent} strokeOpacity="0.07" strokeWidth="1" strokeDasharray="4 6" />
-        })}
-      </svg>
-
-      {/* Central glow */}
-      <div className="hero-orb__core" style={{ background: accent }} />
-    </div>
-  )
-}
-
 export function HeroIndexSwap() {
   const containerRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)

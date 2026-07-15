@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
@@ -9,7 +9,7 @@ import './Template.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const stagger = {
+const stagger: { container: Variants; item: Variants } = {
   container: { animate: { transition: { staggerChildren: 0.12 } } },
   item: {
     initial: { opacity: 0, y: 32 },
